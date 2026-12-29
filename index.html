@@ -11,14 +11,14 @@
 <footer class="in"><p>링크는 바뀔 수 있습니다. 열리지 않으면 스레드로 알려 주세요.</p><p id="th"></p></footer>
 <script src="links.js"></script>
 <script>{
-const $=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const LIST=SECTIONS.filter(s=>!s.hidden),$=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const ext=u=>/^https?:/.test(u)?' target="_blank" rel="noopener"':'';
 const card=(x,slim)=>{const t=x.url?'a':'div';return `<${t} class="card${slim?' slim':''}${x.url?'':' off'}"${x.url?` href="${e(x.url)}"${ext(x.url)}`:''}><div>${x.tag?`<span class="tag">${e(x.tag)}</span>`:''}${x.ad?'<span class="tag ad">광고 · 수수료 받음</span>':''}<strong>${e(x.title)}</strong>${x.desc?`<small>${e(x.desc)}</small>`:''}</div>${x.url?'<span class="go" aria-hidden="true">↗</span>':'<span class="wait">준비 중</span>'}</${t}>`};
 const n=s=>s.items.length+(s.groups||[]).reduce((a,g)=>a+g.items.length,0),r=SITE.room;
 $('name').textContent=SITE.name;$('title').textContent=SITE.title;$('intro').textContent=SITE.intro;
-$("ad").hidden=!SECTIONS.some(s=>[...s.items,...(s.groups||[]).flatMap(g=>g.items)].some(x=>x.ad));
-$('count').innerHTML=SECTIONS.slice(0,4).map(s=>`<span>${e(s.menu)} ${n(s)}</span>`).join('');
-$('menu').innerHTML=SECTIONS.map(s=>`<a href="#${s.id}">${e(s.menu)}</a>`).join('')+'<a href="#room">공지방</a>';
-$('main').innerHTML=SECTIONS.map(s=>`<section id="${s.id}"><h2>${e(s.title)}</h2><p class="intro">${e(s.intro)}</p><div class="grid">${s.items.map(x=>card(x)).join('')}</div>${(s.groups||[]).map(g=>`<h3>${e(g.title)}</h3><div class="grid">${g.items.map(x=>card(x,1)).join('')}</div>`).join('')}</section>`).join('')+`<div class="room" id="room"><h2>${e(r.title)}</h2><p>${e(r.text)}</p>${r.url?`<a class="btn" href="${e(r.url)}"${ext(r.url)}>${e(r.button)}</a>`:'<b>공지방은 준비 중입니다.</b>'}</div>`;
+$("ad").hidden=!LIST.some(s=>[...s.items,...(s.groups||[]).flatMap(g=>g.items)].some(x=>x.ad));
+$('count').innerHTML=LIST.slice(0,4).map(s=>`<span>${e(s.menu)} ${n(s)}</span>`).join('');
+$('menu').innerHTML=LIST.map(s=>`<a href="#${s.id}">${e(s.menu)}</a>`).join('')+'<a href="#room">공지방</a>';
+$('main').innerHTML=LIST.map(s=>`<section id="${s.id}"><h2>${e(s.title)}</h2><p class="intro">${e(s.intro)}</p><div class="grid">${s.items.map(x=>card(x)).join('')}</div>${(s.groups||[]).map(g=>`<h3>${e(g.title)}</h3><div class="grid">${g.items.map(x=>card(x,1)).join('')}</div>`).join('')}</section>`).join('')+`<div class="room" id="room"><h2>${e(r.title)}</h2><p>${e(r.text)}</p>${r.url?`<a class="btn" href="${e(r.url)}"${ext(r.url)}>${e(r.button)}</a>`:'<b>공지방은 준비 중입니다.</b>'}</div>`;
 if(SITE.threads)$('th').innerHTML=`<a href="${e(SITE.threads)}">스레드 바로가기</a>`;
 }</script></body></html>

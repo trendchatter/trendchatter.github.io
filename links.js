@@ -1,5 +1,6 @@
 /* 이 파일만 고치면 페이지가 바뀝니다.
    url 을 비워 두면 "준비 중" 카드로 표시됩니다.
+   구역에 hidden: true 가 있으면 숨겨집니다. false 로 바꾸면 다시 보입니다.
    ad: true 를 넣으면 "광고 · 수수료 받음" 표시가 붙습니다. 보상을 받는 링크에는 꼭 넣으세요. */
 const SITE = {
   name: "TRENDCHATTER",
@@ -21,7 +22,7 @@ const SECTIONS = [
     { tag: "무료 강의", title: "EBS AI이솦", desc: "EBS가 운영하는 AI 학습 사이트", url: "https://ebsai.co.kr/" },
     { tag: "오픈소스", title: "쇼츠 자동 제작 도구 후기", desc: "MoneyPrinterTurbo, 써 보니 컨셉용", url: "guide/moneyprinterturbo.html" }
   ]},
-  { id: "side", menu: "부업", title: "직접 해 본 부업", intro: "해 본 것만 올리고, 받은 금액과 걸린 시간을 함께 적습니다.", items: [
+  { id: "side", hidden: true, menu: "부업", title: "직접 해 본 부업", intro: "해 본 것만 올리고, 받은 금액과 걸린 시간을 함께 적습니다.", items: [
     { tag: "금액 표시", title: "내가 해 본 부업 1", desc: "한 일, 걸린 시간, 실제 받은 금액", url: "", ad: true },
     { tag: "금액 표시", title: "내가 해 본 부업 2", desc: "한 일, 걸린 시간, 실제 받은 금액", url: "", ad: true }
   ]},
