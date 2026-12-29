@@ -19,7 +19,7 @@ const SECTIONS = [
     { tag: "무료 가이드", title: "공기계 AI 비서 만들기", desc: "서랍 속 안드로이드 폰을 말로 부르는 비서로", url: "guide/old-phone-ai.html" },
     { tag: "무료 복붙", title: "직접 만든 프롬프트 모음", desc: "내가 실제로 쓰는 프롬프트 3개", url: "" },
     { tag: "무료 강의", title: "EBS AI이솦", desc: "EBS가 운영하는 AI 학습 사이트", url: "https://ebsai.co.kr/" },
-    { tag: "오픈소스", title: "MoneyPrinterTurbo 써 본 후기", desc: "쇼츠 자동 제작 도구, 써 보니 컨셉용", url: "guide/moneyprinterturbo.html" }
+    { tag: "오픈소스", title: "쇼츠 자동 제작 도구 후기", desc: "MoneyPrinterTurbo, 써 보니 컨셉용", url: "guide/moneyprinterturbo.html" }
   ]},
   { id: "side", menu: "부업", title: "직접 해 본 부업", intro: "해 본 것만 올리고, 받은 금액과 걸린 시간을 함께 적습니다.", items: [
     { tag: "금액 표시", title: "내가 해 본 부업 1", desc: "한 일, 걸린 시간, 실제 받은 금액", url: "", ad: true },
