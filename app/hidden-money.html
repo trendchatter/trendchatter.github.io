@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>숨은 돈 체크리스트</title>
+<meta name="claude:search" content="카드 포인트, 안 쓰는 계좌, 휴면예금, 보험금, 환급금을 차례로 확인하고 찾은 금액을 적는 체크리스트 미니앱. 진행률과 합계를 보여 준다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="공식 조회처 5곳을 차례로 확인하고 찾은 금액을 적는 체크리스트">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f5fc,#0e1220);--ink:light-dark(#14182b,#eef0fa);--sub:light-dark(#535a72,#a9b0c9);--line:light-dark(#d9dded,#2c334c);--card:light-dark(#fff,#161b2d);--main:light-dark(#2f3fd0,#a9b4ff);--pop:#ffd84a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:560px;margin:auto;padding:0 14px 40px}header{background:#2f3fd0;color:#fff;padding:26px 0 74px}header>div{max-width:560px;margin:auto;padding:0 18px}
+h1{font-size:28px;line-height:1.2;margin:0 0 4px}header p{margin:0}
+.sum{background:var(--pop);color:#2b2300;border-radius:20px;padding:18px 20px;margin-top:-54px}.sum b{display:block;font-size:38px;line-height:1.15;overflow-wrap:anywhere}.bar{height:10px;border-radius:9px;background:#0002;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#2f3fd0;border-radius:9px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;margin-top:12px}.top{display:flex;gap:12px;cursor:pointer;min-height:44px}.top input{width:28px;height:28px;flex:none;margin:2px 0;accent-color:#2f3fd0}.top strong{display:block;font-size:18px}.top small{color:var(--sub);font-size:15px}.done strong{text-decoration:line-through;opacity:.65}
+.row{display:flex;gap:8px;margin-top:12px}.row a,.row label{flex:1;min-height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:0 12px}.row a{background:light-dark(#e9ebff,#252d57);color:var(--main);font-weight:700;text-decoration:none}.row label{border:1px solid var(--line)}.row input{border:0;background:none;color:inherit;font:inherit;width:100%;text-align:right;outline:0}.row label:focus-within{border-color:var(--main)}.ad{color:var(--sub);font-size:14px;margin:6px 0 0}
+button{font:700 16px/1.3 Pretendard,"Malgun Gothic",sans-serif;border:0;border-radius:12px;min-height:48px;padding:0 16px;width:100%;margin-top:12px;cursor:pointer;background:var(--ink);color:var(--bg)}button.q{background:none;color:var(--sub)}
+:focus-visible{outline:3px solid var(--pop);outline-offset:2px}.note{color:var(--sub);font-size:14px}.note a{color:inherit}
+</style></head><body>
+<header><div><h1>숨은 돈 체크리스트</h1><p>공식 조회처 5곳을 하나씩 확인하세요.</p></div></header>
+<main><div class="sum" aria-live="polite"><span id="st"></span><b id="total"></b><div class="bar"><i id="bar"></i></div></div>
+<div id="list"></div>
+<button id="ask">다음 확인 알림 문구 복사</button><button class="q" id="reset">기록 모두 지우기</button>
+<p class="note">체크와 금액은 이 기기에만 저장됩니다. 계좌번호와 비밀번호는 적지 마세요. 문자로 온 링크 대신 위 주소로 직접 들어가세요.</p>
+<p class="note">만든 곳: TRENDCHATTER · <a href="https://trendchatter.github.io/" target="_blank" rel="noopener">trendchatter.github.io</a></p></main>
+<script>{
+const L=[['card','카드 포인트','여러 카드사 포인트를 한 번에','www.cardpoint.or.kr'],['acc','안 쓰는 계좌','내 이름으로 된 계좌와 잔액','www.payinfo.or.kr'],['sleep','휴면예금','오래 거래하지 않은 예금','sleepmoney.kinfa.or.kr'],['ins','숨은 보험금','찾아가지 않은 보험금','cont.insure.or.kr'],['gov','미환급금','정부24에서 환급금 확인','www.gov.kr/portal/service/serviceInfo/174100000054']];
+const $=i=>document.getElementById(i),K='hidden-money-v1';let S={};
+try{S=JSON.parse(localStorage.getItem(K))||{}}catch{}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{}},won=n=>n.toLocaleString('ko-KR');
+const paint=()=>{const d=L.filter(x=>S[x[0]]?.ok).length;$('st').textContent=d==5?'5곳을 모두 확인했어요':`5곳 중 ${d}곳 확인`;$('total').textContent=won(L.reduce((a,x)=>a+(S[x[0]]?.won||0),0))+'원';$('bar').style.width=d*20+'%';L.forEach(x=>$('i-'+x[0]).classList.toggle('done',!!S[x[0]]?.ok))};
+const draw=()=>{$('list').innerHTML=L.map(([k,t,d,u])=>`<div class="it" id="i-${k}"><label class="top"><input type="checkbox" id="c-${k}"><span><strong>${t}</strong><small>${d}</small></span></label><div class="row"><a href="https://${u}" target="_blank" rel="noopener">조회하러 가기</a><label><input id="w-${k}" inputmode="numeric" placeholder="찾은 금액" aria-label="${t}에서 찾은 금액">원</label></div><p class="ad">${u.split('/')[0]}</p></div>`).join('');
+L.forEach(([k])=>{const c=$('c-'+k),w=$('w-'+k);c.checked=!!S[k]?.ok;w.value=S[k]?.won?won(S[k].won):'';c.onchange=()=>{S[k]={...S[k],ok:c.checked};save();paint()};w.oninput=()=>{const n=+w.value.replace(/\D/g,'').slice(0,11);w.value=n?won(n):'';S[k]={...S[k],won:n};if(n){S[k].ok=c.checked=true}save();paint()}});paint()};
+$('ask').onclick=async e=>{const m='6개월 뒤에 숨은 돈 체크리스트를 다시 확인하라고 알려 줘. 카드 포인트, 안 쓰는 계좌, 휴면예금, 보험금, 미환급금 순서야.';try{await navigator.clipboard.writeText(m);e.target.textContent='복사했어요. 피클에게 보내세요'}catch{e.target.textContent=m}};
+let t;$('reset').onclick=e=>{if(!t){e.target.textContent='한 번 더 누르면 모두 지워져요';t=setTimeout(()=>{t=0;$('reset').textContent='기록 모두 지우기'},4000);return}clearTimeout(t);t=0;S={};save();draw();e.target.textContent='지웠어요'};
+draw()}</script></body></html>
