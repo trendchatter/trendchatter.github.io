@@ -18,6 +18,7 @@ const SITE = {
 const SECTIONS = [
   { id: "free", menu: "무료 도구", title: "바로 쓰는 무료 AI 도구", intro: "복사하거나 링크만 열면 쓸 수 있는 것부터 모았습니다.", items: [
     { tag: "무료 가이드", title: "공기계 AI 비서 만들기", desc: "서랍 속 안드로이드 폰을 말로 부르는 비서로", url: "guide/old-phone-ai.html" },
+    { tag: "메타 뮤즈", title: "뮤즈 필수 스킬 가이드", desc: "설치 문구 3개와 깔기 전에 볼 점", url: "guide/muse-skills.html" },
     { tag: "무료 복붙", title: "직접 만든 프롬프트 모음", desc: "내가 실제로 쓰는 프롬프트 3개", url: "" },
     { tag: "무료 강의", title: "EBS AI이솦", desc: "EBS가 운영하는 AI 학습 사이트", url: "https://ebsai.co.kr/" },
     { tag: "오픈소스", title: "쇼츠 자동 제작 도구 후기", desc: "MoneyPrinterTurbo, 써 보니 컨셉용", url: "guide/moneyprinterturbo.html" }
