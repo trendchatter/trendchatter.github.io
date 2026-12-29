@@ -19,7 +19,7 @@ const SECTIONS = [
     { tag: "무료 가이드", title: "공기계 AI 비서 만들기", desc: "서랍 속 안드로이드 폰을 말로 부르는 비서로", url: "guide/old-phone-ai.html" },
     { tag: "무료 복붙", title: "직접 만든 프롬프트 모음", desc: "내가 실제로 쓰는 프롬프트 3개", url: "" },
     { tag: "무료 강의", title: "EBS AI이솦", desc: "EBS가 운영하는 AI 학습 사이트", url: "https://ebsai.co.kr/" },
-    { tag: "오픈소스", title: "직접 써 본 오픈소스 도구", desc: "설치 방법은 내 가이드 페이지로 연결", url: "" }
+    { tag: "오픈소스", title: "MoneyPrinterTurbo 써 본 후기", desc: "쇼츠 자동 제작 도구, 써 보니 컨셉용", url: "guide/moneyprinterturbo.html" }
   ]},
   { id: "side", menu: "부업", title: "직접 해 본 부업", intro: "해 본 것만 올리고, 받은 금액과 걸린 시간을 함께 적습니다.", items: [
     { tag: "금액 표시", title: "내가 해 본 부업 1", desc: "한 일, 걸린 시간, 실제 받은 금액", url: "", ad: true },
@@ -34,7 +34,7 @@ const SECTIONS = [
     { tag: "공식 조회", title: "어카운트인포", desc: "내 계좌와 자동이체 확인", url: "https://www.payinfo.or.kr/" }
   ]},
   { id: "guides", menu: "지난 가이드", title: "지난 가이드 전체", intro: "스레드에 올린 가이드를 한 장씩 쌓아 갑니다.", items: [
-    { tag: "설치 가이드", title: "첫 번째 가이드 제목", desc: "누가, 무엇을, 얼마나 빨리 할 수 있는지", url: "" }
+    { tag: "설치 가이드", title: "깃허브로 무료 링크 페이지 만들기", desc: "이 사이트를 만든 방법 그대로", url: "guide/github-page.html" }
   ], groups: [
     { title: "무료 웹 디자인 사이트", items: [
       { title: "Refero Styles, 스타일 참고", url: "https://styles.refero.design/" },
