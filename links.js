@@ -19,6 +19,7 @@ const SECTIONS = [
   { id: "free", menu: "무료 도구", title: "바로 쓰는 무료 AI 도구", intro: "복사하거나 링크만 열면 쓸 수 있는 것부터 모았습니다.", items: [
     { tag: "무료 가이드", title: "공기계 AI 비서 만들기", desc: "서랍 속 안드로이드 폰을 말로 부르는 비서로", url: "guide/old-phone-ai.html" },
     { tag: "메타 뮤즈", title: "뮤즈 필수 스킬 가이드", desc: "설치 문구 3개와 깔기 전에 볼 점", url: "guide/muse-skills.html" },
+    { tag: "피클", title: "피클 미니앱 추천 5개", desc: "설치 문구와 주의할 점까지", url: "guide/pickle-apps.html" },
     { tag: "무료 복붙", title: "직접 만든 프롬프트 모음", desc: "내가 실제로 쓰는 프롬프트 3개", url: "" },
     { tag: "무료 강의", title: "EBS AI이솦", desc: "EBS가 운영하는 AI 학습 사이트", url: "https://ebsai.co.kr/" },
     { tag: "오픈소스", title: "쇼츠 자동 제작 도구 후기", desc: "MoneyPrinterTurbo, 써 보니 컨셉용", url: "guide/moneyprinterturbo.html" }
@@ -29,6 +30,7 @@ const SECTIONS = [
   ]},
   { id: "money", menu: "숨은 내 돈", title: "숨은 내 돈 공식 조회 5곳", intro: "모두 공식 조회 사이트로 연결됩니다.", items: [
     { tag: "먼저 읽기", title: "숨은 돈 조회 순서 가이드", desc: "어디부터 볼지 순서대로 정리", url: "guide/hidden-money.html" },
+    { tag: "직접 만든 앱", title: "숨은 돈 체크리스트", desc: "확인한 곳과 찾은 금액 기록", url: "app/hidden-money.html" },
     { tag: "공식 조회", title: "정부24 미환급금", desc: "돌려받지 않은 환급금 확인", url: "https://www.gov.kr/portal/service/serviceInfo/174100000054" },
     { tag: "공식 조회", title: "카드포인트 통합조회", desc: "여러 카드사 포인트를 한 번에", url: "https://www.cardpoint.or.kr/" },
     { tag: "공식 조회", title: "내보험찾아줌", desc: "찾아가지 않은 보험금 확인", url: "https://cont.insure.or.kr/" },
