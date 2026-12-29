@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>깃허브 무료 링크 페이지 만들기</title>
+<meta name="claude:search" content="깃허브 Pages로 서버 비용 없이 링크 모음 페이지를 만드는 단계별 가이드. 복사해서 쓰는 시작 파일과 막히는 부분의 해결 방법이 있다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="지금 보고 있는 이 사이트도 같은 방법으로 만들었습니다. 서버 비용은 들지 않습니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="../style.css"></head><body>
+<header><div class="in"><b>무료 · 코딩 몰라도 가능</b><h1>깃허브로 무료 링크 페이지 만들기</h1><p>지금 보고 있는 이 사이트도 같은 방법으로 만들었습니다. 서버 비용은 들지 않습니다.</p></div></header>
+<main class="in">
+<div class="step"><h2>무엇이 만들어지나요?</h2><p><strong>아이디.github.io</strong> 주소로 열리는 내 페이지가 생깁니다. github.com은 파일을 올리는 작업실이고, github.io는 방문자가 보는 완성된 페이지입니다.</p></div><div class="step"><h2>1. 이름 정하고 가입하기</h2><p>아이디가 주소에 그대로 들어가니 사이트 이름처럼 정하세요. 이미 계정이 있다면 무료 조직을 만들어 조직 이름을 주소로 쓸 수도 있습니다.</p><a class="btn" href="https://github.com/signup" target="_blank" rel="noopener">깃허브 가입하기</a></div><div class="step"><h2>2. 저장소 만들기</h2><p>New repository를 누르고 이름을 <strong>아이디.github.io</strong>로 적습니다. 아이디 부분은 내 아이디와 똑같아야 합니다. 공개 범위는 Public으로 고르세요. 올린 파일과 올린 사람의 아이디는 누구나 볼 수 있습니다.</p></div><div class="step"><h2>3. 첫 페이지 올리기</h2><p>저장소에서 새 파일을 만들고 이름을 <strong>index.html</strong>로 적습니다. 아래 내용을 붙여넣고 Commit changes를 누르세요.</p><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;내 링크 모음&lt;/title&gt;
+&lt;style&gt;
+body{max-width:640px;margin:0 auto;padding:32px 18px;font-family:sans-serif;line-height:1.6;color:#14182b}
+a{display:block;padding:16px;margin:10px 0;border:1px solid #d9dded;border-radius:14px;color:inherit;text-decoration:none;font-weight:700}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;내 링크 모음&lt;/h1&gt;
+&lt;p&gt;자주 묻는 자료를 한 곳에 모았습니다.&lt;/p&gt;
+&lt;a href=&quot;https://www.cardpoint.or.kr/&quot;&gt;카드포인트 통합조회&lt;/a&gt;
+&lt;a href=&quot;https://www.payinfo.or.kr/&quot;&gt;어카운트인포&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre><button class="btn copy">시작 파일 복사</button></div><div class="step"><h2>4. 주소 열어 보기</h2><p>Settings의 Pages 메뉴에서 Branch가 main, 폴더가 /(root)인지 확인합니다. 1~2분 기다린 뒤 <strong>아이디.github.io</strong>를 열어 보세요.</p><p>저도 올린 직후에는 404 화면이 나왔고, 2분쯤 지나서 열렸습니다. 바로 안 열려도 다시 올리지 말고 조금 기다리세요.</p></div><div class="step"><h2>5. 내 링크로 바꾸기</h2><p>index.html을 열고 연필 아이콘을 누르면 바로 고칠 수 있습니다. 디자인을 바꾸고 싶다면 AI에게 이렇게 부탁해 보세요.</p><pre>아래 HTML을 모바일에서 보기 좋은 카드형 링크 페이지로 바꿔 줘. 위에는 구역으로 이동하는 메뉴를 넣고, 카드에는 제목과 한 줄 설명을 보여 줘. 파일 하나로 만들고, 내가 준 링크만 써 줘.
+
+(여기에 index.html 내용 붙여넣기)</pre><button class="btn copy">AI 요청 문구 복사</button></div><div class="step"><h2>올리면 안 되는 것</h2><p>비밀번호, API 키, 연락처, 고객 정보는 절대 올리지 마세요. 나중에 지워도 이전 기록에 남을 수 있습니다.</p><p>추천인 링크나 제휴 링크를 넣는다면 ‘광고’와 ‘수수료를 받습니다’라는 문구를 잘 보이는 곳에 적으세요.</p></div>
+<div class="room"><h2>다른 자료도 보기</h2><p>무료 도구와 지난 가이드를 한 곳에 모아 두었습니다.</p><a class="btn" href="../index.html">전체 모음으로 가기</a></div>
+</main><footer class="in"><p>2026년 12월 기준입니다. 깃허브 메뉴 이름은 바뀔 수 있습니다.</p></footer>
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='복사했습니다'}catch{b.textContent='글을 길게 눌러 복사하세요'}})
+</script></body></html>
